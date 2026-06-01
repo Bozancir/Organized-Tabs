@@ -1,0 +1,164 @@
+/* OrganizedTabs — local styles (MV3 does not allow external scripts) */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-width: 340px;
+  min-height: 320px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #030712;
+  color: #f3f4f6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  padding: 28px 24px;
+  gap: 24px;
+}
+
+.title-wrap {
+  text-align: center;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #9ca3af;
+  letter-spacing: 0.02em;
+}
+
+/* Parlayan ana buton */
+.btn-group {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  padding: 20px 28px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #6366f1 100%);
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow:
+    0 0 24px rgba(99, 102, 241, 0.55),
+    0 0 48px rgba(124, 58, 237, 0.25),
+    0 8px 32px rgba(0, 0, 0, 0.4);
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+.btn-group::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.btn-group:hover:not(:disabled) {
+  transform: scale(1.03);
+  box-shadow:
+    0 0 32px rgba(99, 102, 241, 0.7),
+    0 0 64px rgba(124, 58, 237, 0.35),
+    0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.btn-group:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-group:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  animation: none;
+}
+
+.btn-group span {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 24px rgba(99, 102, 241, 0.55),
+      0 0 48px rgba(124, 58, 237, 0.25),
+      0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+  50% {
+    box-shadow:
+      0 0 36px rgba(99, 102, 241, 0.75),
+      0 0 72px rgba(124, 58, 237, 0.4),
+      0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  40%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Bilgi alanı */
+.info-box {
+  width: 100%;
+  max-width: 280px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 16px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #6b7280;
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.info-box.success {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+.info-box.error {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.3);
+}
+
+.info-box.loading {
+  color: #a5b4fc;
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.info-box strong {
+  color: #e5e7eb;
+  font-weight: 600;
+}

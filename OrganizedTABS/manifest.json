@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "OrganizedTabs",
+  "version": "2.0.0",
+  "description": "Group your open tabs by domain and content using local rules.",
+  "permissions": ["tabs", "tabGroups"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "OrganizedTabs"
+  }
+}
